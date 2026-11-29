@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getThemeContext } from '../../theme/theme.svelte.js';
+	import { getThemeContext } from '../../theme/theme.svelte';
 
 	type ThemeSwitchVariant = 'toggle' | 'segmented';
 	type ThemeSwitchSize = 'sm' | 'md';
@@ -24,11 +24,12 @@
 
 	let isDark = $derived(theme.resolved === 'dark');
 
-	// TODO add more themes here and option to add icons
-	const options: Array<{ value: 'system' | 'light' | 'dark'; label: string }> = [
+	// TODO add option to add custom icons per theme
+	const options: Array<{ value: 'system' | 'light' | 'dark' | 'midnight'; label: string }> = [
 		{ value: 'system', label: 'System' },
 		{ value: 'light', label: 'Light' },
-		{ value: 'dark', label: 'Dark' }
+		{ value: 'dark', label: 'Dark' },
+		{ value: 'midnight', label: 'Midnight' }
 	];
 
 	// Support Left/Right arrow navigation inside the segmented radiogroup
@@ -103,9 +104,8 @@
 							d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
 						/>
 					</svg>
-				{:else}
+				{:else if option.value === 'dark'}
 					<!-- Dark icon -->
-					<!-- TODO rework this to allow for more themes -->
 					<svg
 						aria-hidden="true"
 						viewBox="0 0 24 24"
@@ -116,6 +116,20 @@
 						stroke-linejoin="round"
 					>
 						<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+					</svg>
+				{:else}
+					<!-- Midnight icon -->
+					<svg
+						aria-hidden="true"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+						<path d="M18 3v4M16 5h4" />
 					</svg>
 				{/if}
 

@@ -1,27 +1,22 @@
-<script>
+<script lang="ts">
 	import { untrack } from 'svelte';
-	import { setThemeContext } from './theme.svelte.js';
+	import { setThemeContext, type ThemeMode } from './theme.svelte';
 
-	/**
-	 * @typedef {import('./theme.svelte.js').ThemeMode} ThemeMode
-	 */
+	interface Props {
+		defaultTheme?: ThemeMode;
+		theme?: ThemeMode;
+		storageKey?: string;
+		scoped?: boolean;
+		children: import('svelte').Snippet;
+	}
 
-	/**
-	 * @type {{
-	 *   defaultTheme?: ThemeMode,
-	 *   theme?: ThemeMode,
-	 *   storageKey?: string,
-	 *   scoped?: boolean,
-	 *   children: import('svelte').Snippet
-	 * }}
-	 */
 	let {
 		defaultTheme = 'system',
 		theme = undefined,
 		storageKey = 'ui-theme',
 		scoped = false,
 		children
-	} = $props();
+	}: Props = $props();
 
 	const themeState = setThemeContext(untrack(() => theme ?? defaultTheme));
 	let hydrated = $state(false);
@@ -51,8 +46,7 @@
 
 		hydrated = true;
 
-		/** @param {MediaQueryListEvent} event */
-		const handleMediaChange = (event) => {
+		const handleMediaChange = (event: MediaQueryListEvent) => {
 			themeState.systemPrefersDark = event.matches;
 		};
 

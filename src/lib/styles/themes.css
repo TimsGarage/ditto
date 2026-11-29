@@ -89,10 +89,12 @@
   }
 
   /* ==========================================================================
-     SYSTEM PREFERENCE FALLBACK (Before JS hydrates or when JS is disabled)
+     SYSTEM PREFERENCE FALLBACK (Only when JS is disabled; with JS, the inline
+     script in app.html sets data-theme before first paint instead)
      ========================================================================== */
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) {
+    :root:not([data-theme]),
+    [data-ui-root]:not([data-theme]) {
       color-scheme: dark;
 
       --surface-canvas: var(--primitive-gray-950);

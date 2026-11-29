@@ -5,6 +5,19 @@
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			// Set data-theme before first paint to avoid a theme flash (FOUC).
+			// Runs before hydration; ThemeProvider takes over afterwards.
+			try {
+				var saved = localStorage.getItem('ui-theme');
+				var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+				var mode = saved || (dark ? 'dark' : 'light');
+				if (mode === 'system') mode = dark ? 'dark' : 'light';
+				document.documentElement.dataset.theme = mode;
+			} catch (e) {
+				/* storage/matchMedia unavailable — fall back to CSS media query */
+			}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

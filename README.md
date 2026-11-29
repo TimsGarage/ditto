@@ -2,6 +2,35 @@
 
 Everything you need to build a Svelte library, powered by [`sv`](https://npmjs.com/package/sv).
 
+## Theming
+
+Theming is token-based with three tiers, all defined as CSS custom properties:
+
+1. **Primitives** (`src/lib/styles/tokens.css`) — OKLCH color ramps, spacing, typography, radii, motion.
+2. **Semantic themes** (`src/lib/styles/themes.css`) — map primitives to roles (`--surface-canvas`, `--text-primary`, `--accent`, …) per theme: `light` (default), `dark`, and `midnight`. A `prefers-color-scheme` media query provides a no-JS fallback.
+3. **Components** — each component consumes semantic tokens via local `--_*` overrides (see `Button.svelte`).
+
+Import the styles once in your app entry:
+
+```js
+import '@ditto/styles/tokens.css';
+import '@ditto/styles/themes.css';
+```
+
+Switch themes at runtime with `ThemeProvider` + `ThemeSwitch`:
+
+```svelte
+<ThemeProvider defaultTheme="system">
+	<ThemeSwitch variant="segmented" />
+	<App />
+</ThemeProvider>
+```
+
+- The resolved theme is applied as `data-theme` on `<html>` (or on a wrapper `div` when `scoped` is set).
+- The choice is persisted to `localStorage` (key `ui-theme` by default, configurable via `storageKey`).
+- An inline script in `src/app.html` sets `data-theme` before first paint, so there is no flash of the wrong theme on load.
+- Add a custom theme by defining a `[data-theme='<name>']` block in `themes.css` and passing the name to `ThemeProvider`/`ThemeSwitch`.
+
 Read more about creating a library [in the docs](https://svelte.dev/docs/kit/packaging).
 
 ## Creating a project
