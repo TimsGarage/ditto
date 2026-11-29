@@ -1,45 +1,38 @@
-<script>
+<script lang="ts">
 	import { getThemeContext } from '../../theme/theme.svelte.js';
 
-	/**
-	 * @typedef {'toggle' | 'segmented'} ThemeSwitchVariant
-	 * @typedef {'sm' | 'md'} ThemeSwitchSize
-	 */
+	type ThemeSwitchVariant = 'toggle' | 'segmented';
+	type ThemeSwitchSize = 'sm' | 'md';
 
-	/**
-	 * @type {{
-	 *   variant?: ThemeSwitchVariant,
-	 *   size?: ThemeSwitchSize,
-	 *   showLabel?: boolean,
-	 *   class?: string,
-	 *   [key: string]: any
-	 * }}
-	 */
+	interface Props {
+		variant?: ThemeSwitchVariant;
+		size?: ThemeSwitchSize;
+		showLabel?: boolean;
+		class?: string;
+		[key: string]: any;
+	}
+
 	let {
 		variant = 'toggle',
 		size = 'md',
 		showLabel = false,
 		class: className = '',
 		...rest
-	} = $props();
+	}: Props = $props();
 
 	const theme = getThemeContext();
 
 	let isDark = $derived(theme.resolved === 'dark');
 
 	// TODO add more themes here and option to add icons
-	const options = [
+	const options: Array<{ value: 'system' | 'light' | 'dark'; label: string }> = [
 		{ value: 'system', label: 'System' },
 		{ value: 'light', label: 'Light' },
 		{ value: 'dark', label: 'Dark' }
 	];
 
-	/**
-	 * Support Left/Right arrow navigation inside the segmented radiogroup
-	 * @param {KeyboardEvent} event
-	 * @param {number} index
-	 */
-	function handleSegmentKeydown(event, index) {
+	// Support Left/Right arrow navigation inside the segmented radiogroup
+	function handleSegmentKeydown(event: KeyboardEvent, index: number) {
 		if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
 
 		event.preventDefault();
@@ -50,9 +43,9 @@
 		theme.setTheme(nextOption.value);
 
 		// Move focus to the newly selected radio button
-		const container = /** @type {HTMLElement} */ (event.currentTarget).parentElement;
-		const buttons = container?.querySelectorAll('[role="radio"]');
-		/** @type {HTMLElement | undefined} */ (buttons?.[nextIndex])?.focus();
+		const container = (event.currentTarget as HTMLElement).parentElement;
+		const buttons = container?.querySelectorAll<HTMLElement>('[role="radio"]');
+		buttons?.[nextIndex]?.focus();
 	}
 </script>
 

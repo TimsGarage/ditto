@@ -1,22 +1,19 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 
-	/**
-	 * @typedef {'elevated' | 'outlined' | 'subtle'} CardVariant
-	 * @typedef {'none' | 'sm' | 'md' | 'lg'} CardPadding
-	 */
+	type CardVariant = 'elevated' | 'outlined' | 'subtle';
+	type CardPadding = 'none' | 'sm' | 'md' | 'lg';
 
-	/**
-	 * @type {{
-	 *   variant?: CardVariant,
-	 *   padding?: CardPadding,
-	 *   interactive?: boolean,
-	 *   href?: string,
-	 *   class?: string,
-	 *   children?: import('svelte').Snippet,
-	 *   [key: string]: any
-	 * }}
-	 */
+	interface Props {
+		variant?: CardVariant;
+		padding?: CardPadding;
+		interactive?: boolean;
+		href?: string;
+		class?: string;
+		children?: import('svelte').Snippet;
+		[key: string]: any;
+	}
+
 	let {
 		variant = 'elevated',
 		padding = 'md',
@@ -25,14 +22,14 @@
 		class: className = '',
 		children,
 		...rest
-	} = $props();
+	}: Props = $props();
 
 	let isInteractive = $derived(interactive || Boolean(href));
 </script>
 
 {#if href}
 	<a
-		href={resolve(href)}
+		href={resolve(href as Parameters<typeof resolve>[0])}
 		data-slot="card"
 		data-variant={variant}
 		data-padding={padding}

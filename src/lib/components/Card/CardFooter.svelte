@@ -1,20 +1,21 @@
-<script>
-	/**
-	 * @type {{
-	 *   bordered?: boolean,
-	 *   justify?: 'start' | 'end' | 'between',
-	 *   class?: string,
-	 *   children?: import('svelte').Snippet,
-	 *   [key: string]: any
-	 * }}
-	 */
+<script lang="ts">
+	type CardFooterJustify = 'start' | 'end' | 'between';
+
+	interface Props {
+		bordered?: boolean;
+		justify?: CardFooterJustify;
+		class?: string;
+		children?: import('svelte').Snippet;
+		[key: string]: any;
+	}
+
 	let {
 		bordered = false,
 		justify = 'between',
 		class: className = '',
 		children,
 		...rest
-	} = $props();
+	}: Props = $props();
 </script>
 
 <footer

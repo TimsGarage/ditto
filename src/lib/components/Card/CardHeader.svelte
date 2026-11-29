@@ -1,14 +1,19 @@
-<script>
-	/**
-	 * @type {{
-	 *   bordered?: boolean,
-	 *   action?: import('svelte').Snippet,
-	 *   class?: string,
-	 *   children?: import('svelte').Snippet,
-	 *   [key: string]: any
-	 * }}
-	 */
-	let { bordered = false, action = undefined, class: className = '', children, ...rest } = $props();
+<script lang="ts">
+	interface Props {
+		bordered?: boolean;
+		action?: import('svelte').Snippet;
+		class?: string;
+		children?: import('svelte').Snippet;
+		[key: string]: any;
+	}
+
+	let {
+		bordered = false,
+		action = undefined,
+		class: className = '',
+		children,
+		...rest
+	}: Props = $props();
 </script>
 
 <header

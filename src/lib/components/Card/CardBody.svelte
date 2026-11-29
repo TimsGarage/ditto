@@ -1,12 +1,11 @@
-<script>
-	/**
-	 * @type {{
-	 *   class?: string,
-	 *   children?: import('svelte').Snippet,
-	 *   [key: string]: any
-	 * }}
-	 */
-	let { class: className = '', children, ...rest } = $props();
+<script lang="ts">
+	interface Props {
+		class?: string;
+		children?: import('svelte').Snippet;
+		[key: string]: any;
+	}
+
+	let { class: className = '', children, ...rest }: Props = $props();
 </script>
 
 <div data-slot="card-body" data-card-section class={['ui-card__body', className]} {...rest}>
