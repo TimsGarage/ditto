@@ -21,10 +21,9 @@
 			}
 		},
 		args: {
-			variant: 'toggle',
+			variant: 'primary',
 			padding: 'md',
-			size: 'md',
-			showLabel: false
+			size: 'md'
 		}
 	});
 </script>

@@ -25,6 +25,8 @@
     /* Brand / Interactive Accent */
     --accent: var(--primitive-brand-600);
     --accent-hover: var(--primitive-brand-700);
+    --accent-solid: var(--primitive-brand-600);
+    --accent-solid-hover: var(--primitive-brand-700);
     --accent-subtle: var(--primitive-brand-50);
     --accent-foreground: oklch(1 0 0);
 
@@ -67,6 +69,8 @@
     /* Brand / Interactive Accent */
     --accent: var(--primitive-brand-400);
     --accent-hover: var(--primitive-brand-300);
+    --accent-solid: var(--primitive-brand-600);
+    --accent-solid-hover: var(--primitive-brand-700);
     --accent-subtle: oklch(0.24 0.05 260);
     --accent-foreground: var(--primitive-gray-950);
 
@@ -106,6 +110,8 @@
 
       --accent: var(--primitive-brand-400);
       --accent-hover: var(--primitive-brand-300);
+      --accent-solid: var(--primitive-brand-600);
+      --accent-solid-hover: var(--primitive-brand-700);
       --accent-subtle: oklch(0.24 0.05 260);
       --accent-foreground: var(--primitive-gray-950);
 
