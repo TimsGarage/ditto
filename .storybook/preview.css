@@ -1,0 +1,5 @@
+.docs-story {
+  background-color: var(--surface-canvas) !important;
+  color: var(--text-primary) !important;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}

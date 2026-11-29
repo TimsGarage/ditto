@@ -1,0 +1,10 @@
+@layer reset, tokens, base, components;
+
+@layer reset {
+  [data-ui-root],
+  [data-ui-root] *,
+  [data-ui-root] *::before,
+  [data-ui-root] *::after {
+    box-sizing: border-box;
+  }
+}

@@ -1,0 +1,93 @@
+@layer tokens {
+  :root {
+    /* ========================================================================
+       1. PRIMITIVE COLOR SCALES (OKLCH)
+       ======================================================================== */
+
+    /* Neutral Gray Ramp */
+    --primitive-gray-50: oklch(0.985 0.002 260);
+    --primitive-gray-100: oklch(0.965 0.004 260);
+    --primitive-gray-200: oklch(0.920 0.006 260);
+    --primitive-gray-300: oklch(0.855 0.008 260);
+    --primitive-gray-400: oklch(0.705 0.012 260);
+    --primitive-gray-500: oklch(0.550 0.014 260);
+    --primitive-gray-600: oklch(0.435 0.014 260);
+    --primitive-gray-700: oklch(0.335 0.012 260);
+    --primitive-gray-800: oklch(0.245 0.010 260);
+    --primitive-gray-900: oklch(0.180 0.008 260);
+    --primitive-gray-950: oklch(0.135 0.006 260);
+
+    /* Primary Brand Ramp (Indigo/Blue) */
+    --primitive-brand-50: oklch(0.970 0.015 260);
+    --primitive-brand-100: oklch(0.930 0.035 260);
+    --primitive-brand-500: oklch(0.580 0.210 260);
+    --primitive-brand-600: oklch(0.510 0.220 260);
+    --primitive-brand-700: oklch(0.440 0.200 260);
+    --primitive-brand-400: oklch(0.710 0.175 260);
+    --primitive-brand-300: oklch(0.790 0.140 260);
+
+    /* Status Ramps */
+    --primitive-red-500: oklch(0.580 0.220 25);
+    --primitive-red-600: oklch(0.510 0.220 25);
+    --primitive-red-400: oklch(0.700 0.190 25);
+
+    --primitive-green-500: oklch(0.600 0.170 150);
+    --primitive-green-400: oklch(0.720 0.150 150);
+
+    --primitive-amber-500: oklch(0.720 0.170 75);
+    --primitive-amber-400: oklch(0.800 0.150 75);
+
+    /* ========================================================================
+       2. SPACING SCALE (4px base unit)
+       ======================================================================== */
+    --space-0: 0rem;
+    --space-1: 0.25rem;  /* 4px */
+    --space-2: 0.5rem;   /* 8px */
+    --space-3: 0.75rem;  /* 12px */
+    --space-4: 1rem;     /* 16px */
+    --space-5: 1.25rem;  /* 20px */
+    --space-6: 1.5rem;   /* 24px */
+    --space-8: 2rem;     /* 32px */
+    --space-10: 2.5rem;  /* 40px */
+    --space-12: 3rem;    /* 48px */
+    --space-16: 4rem;    /* 64px */
+
+    /* ========================================================================
+       3. TYPOGRAPHY
+       ======================================================================== */
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --text-xs: 0.75rem;    /* 12px */
+    --text-sm: 0.875rem;   /* 14px */
+    --text-md: 1rem;       /* 16px */
+    --text-lg: 1.125rem;   /* 18px */
+    --text-xl: 1.25rem;    /* 20px */
+    --text-2xl: 1.5rem;    /* 24px */
+
+    --leading-tight: 1.25;
+    --leading-normal: 1.5;
+
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+    /* ========================================================================
+       4. RADII, MOTION & Z-INDEX
+       ======================================================================== */
+    --radius-sm: 0.25rem;  /* 4px */
+    --radius-md: 0.5rem;   /* 8px */
+    --radius-lg: 0.75rem;  /* 12px */
+    --radius-full: 9999px;
+
+    --duration-fast: 120ms;
+    --duration-normal: 200ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-modal: 300;
+    --z-tooltip: 400;
+  }
+}

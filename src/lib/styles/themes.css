@@ -1,0 +1,156 @@
+@layer tokens {
+  /* ==========================================================================
+     LIGHT THEME (Default)
+     ========================================================================== */
+  :root,
+  [data-theme='light'] {
+    color-scheme: light;
+
+    /* Surfaces */
+    --surface-canvas: var(--primitive-gray-50);
+    --surface-elevated: oklch(1 0 0);
+    --surface-subtle: var(--primitive-gray-100);
+    --surface-hover: var(--primitive-gray-200);
+
+    /* Typography */
+    --text-primary: var(--primitive-gray-900);
+    --text-secondary: var(--primitive-gray-600);
+    --text-muted: var(--primitive-gray-500);
+    --text-inverse: oklch(1 0 0);
+
+    /* Borders & Dividers */
+    --border-subtle: var(--primitive-gray-200);
+    --border-strong: var(--primitive-gray-300);
+
+    /* Brand / Interactive Accent */
+    --accent: var(--primitive-brand-600);
+    --accent-hover: var(--primitive-brand-700);
+    --accent-subtle: var(--primitive-brand-50);
+    --accent-foreground: oklch(1 0 0);
+
+    /* Semantic Statuses */
+    --danger: var(--primitive-red-600);
+    --danger-hover: var(--primitive-red-500);
+    --danger-foreground: oklch(1 0 0);
+    --success: var(--primitive-green-500);
+    --warning: var(--primitive-amber-500);
+
+    /* Focus & Shadows */
+    --focus-ring: var(--primitive-brand-500);
+    --shadow-sm: 0 1px 2px oklch(0.15 0 0 / 0.06);
+    --shadow-md: 0 4px 12px oklch(0.15 0 0 / 0.08);
+    --shadow-lg: 0 12px 28px oklch(0.15 0 0 / 0.12);
+  }
+
+  /* ==========================================================================
+     DARK THEME (Explicit via data-theme="dark")
+     ========================================================================== */
+  [data-theme='dark'] {
+    color-scheme: dark;
+
+    /* Surfaces */
+    --surface-canvas: var(--primitive-gray-950);
+    --surface-elevated: var(--primitive-gray-900);
+    --surface-subtle: var(--primitive-gray-800);
+    --surface-hover: var(--primitive-gray-700);
+
+    /* Typography */
+    --text-primary: var(--primitive-gray-50);
+    --text-secondary: var(--primitive-gray-300);
+    --text-muted: var(--primitive-gray-400);
+    --text-inverse: var(--primitive-gray-950);
+
+    /* Borders & Dividers */
+    --border-subtle: var(--primitive-gray-800);
+    --border-strong: var(--primitive-gray-700);
+
+    /* Brand / Interactive Accent */
+    --accent: var(--primitive-brand-400);
+    --accent-hover: var(--primitive-brand-300);
+    --accent-subtle: oklch(0.24 0.05 260);
+    --accent-foreground: var(--primitive-gray-950);
+
+    /* Semantic Statuses */
+    --danger: var(--primitive-red-500);
+    --danger-hover: var(--primitive-red-600);
+    --danger-foreground: var(--primitive-gray-950);
+    --success: var(--primitive-green-400);
+    --warning: var(--primitive-amber-400);
+
+    /* Focus & Shadows */
+    --focus-ring: var(--primitive-brand-400);
+    --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.35);
+    --shadow-md: 0 4px 12px oklch(0 0 0 / 0.45);
+    --shadow-lg: 0 12px 28px oklch(0 0 0 / 0.6);
+  }
+
+  /* ==========================================================================
+     SYSTEM PREFERENCE FALLBACK (Before JS hydrates or when JS is disabled)
+     ========================================================================== */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+
+      --surface-canvas: var(--primitive-gray-950);
+      --surface-elevated: var(--primitive-gray-900);
+      --surface-subtle: var(--primitive-gray-800);
+      --surface-hover: var(--primitive-gray-700);
+
+      --text-primary: var(--primitive-gray-50);
+      --text-secondary: var(--primitive-gray-300);
+      --text-muted: var(--primitive-gray-400);
+      --text-inverse: var(--primitive-gray-950);
+
+      --border-subtle: var(--primitive-gray-800);
+      --border-strong: var(--primitive-gray-700);
+
+      --accent: var(--primitive-brand-400);
+      --accent-hover: var(--primitive-brand-300);
+      --accent-subtle: oklch(0.24 0.05 260);
+      --accent-foreground: var(--primitive-gray-950);
+
+      --danger: var(--primitive-red-500);
+      --danger-hover: var(--primitive-red-600);
+      --danger-foreground: var(--primitive-gray-950);
+      --success: var(--primitive-green-400);
+      --warning: var(--primitive-amber-400);
+
+      --focus-ring: var(--primitive-brand-400);
+      --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.35);
+      --shadow-md: 0 4px 12px oklch(0 0 0 / 0.45);
+      --shadow-lg: 0 12px 28px oklch(0 0 0 / 0.6);
+    }
+  }
+}
+
+@layer tokens {
+  [data-theme='midnight'] {
+    color-scheme: dark;
+    --surface-canvas: oklch(0.12 0.03 275);
+    --surface-elevated: oklch(0.17 0.04 275);
+    --surface-subtle: oklch(0.22 0.05 275);
+    --surface-hover: oklch(0.28 0.06 275);
+    --text-primary: oklch(0.96 0.01 275);
+    --text-secondary: oklch(0.80 0.03 275);
+    --text-muted: oklch(0.65 0.03 275);
+    --border-subtle: oklch(0.26 0.05 275);
+    --border-strong: oklch(0.36 0.06 275);
+    --accent: oklch(0.75 0.18 310);
+    --accent-hover: oklch(0.82 0.16 310);
+    --accent-subtle: oklch(0.24 0.08 310);
+    --accent-foreground: oklch(0.12 0.03 275);
+    --focus-ring: oklch(0.75 0.18 310);
+  }
+}
+
+
+@layer base {
+  /* Apply baseline canvas and text colors automatically */
+  html,
+  [data-theme] {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: var(--leading-normal);
+  }
+}
